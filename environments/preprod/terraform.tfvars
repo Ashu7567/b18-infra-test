@@ -10,6 +10,12 @@ rgs = {
     location = "Central India"
   }
 
+  rg3 = {
+    name     = "rg-devopsinsiders"
+    location = "East US"
+
+  }
+
 }
 
 storage_accounts = {
