@@ -1,9 +1,15 @@
 rgs = {
   rg1 = {
-    name   = "rg-preprod"
+    name     = "rg-preprod"
     location = "East US"
 
-    } 
+  }
+
+  rg2 = {
+    name     = "rg-azadi"
+    location = "Central India"
+  }
+
 }
 
 storage_accounts = {
