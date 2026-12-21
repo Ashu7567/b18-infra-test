@@ -1,9 +1,9 @@
 rgs = {
   rg1 = {
-    name   = "rg-prod"
+    name     = "rg-prod"
     location = "East US"
 
-    } 
+  }
 }
 
 storage_accounts = {
