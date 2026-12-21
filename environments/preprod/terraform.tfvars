@@ -18,7 +18,7 @@ rgs = {
   rg4 = {
     name     = "rg-preprod-spoke"
     location = "East US"
-    
+
   }
 
 }
