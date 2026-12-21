@@ -1,0 +1,105 @@
+name: Terraform
+
+on:
+  push:
+    branches:
+      - "**"
+
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  terraform-plan:
+    name: Terraform Plan
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: environments/preprod
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Azure Login
+        run: |
+          az login \
+            --service-principal \
+            --username "7840c7ee-ac75-44d4-8fd4-abff473f32da" \
+            --password "v5E8Q~uSZVcbpjypnzGrbIjMEV4QBBihNKm6Jdoc" \
+            --tenant "d0cace19-7884-4b33-8c00-a9f077b8eaf3"
+
+      - name: Set Azure Subscription
+        run: |
+          az account set \
+            --subscription "d2592b50-426d-40fe-a3d2-5b4396c9ee0e"
+
+      - name: Check Azure Login
+        run: az account show
+
+      - name: Terraform Format
+        run: terraform fmt -check -recursive
+
+      - name: Terraform Init
+        run: terraform init
+
+      - name: Terraform Validate
+        run: terraform validate
+
+      - name: Terraform Plan
+        run: terraform plan
+
+  terraform-apply:
+    name: Terraform Apply
+    runs-on: ubuntu-latest
+
+    needs: terraform-plan
+
+    # Apply ONLY after push to main
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    defaults:
+      run:
+        working-directory: environments/preprod
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Azure Login
+        run: |
+          az login \
+            --service-principal \
+            --username "7840c7ee-ac75-44d4-8fd4-abff473f32da" \
+            --password "v5E8Q~uSZVcbpjypnzGrbIjMEV4QBBihNKm6Jdoc" \
+            --tenant "d0cace19-7884-4b33-8c00-a9f077b8eaf3"
+
+      - name: Set Azure Subscription
+        run: |
+          az account set \
+            --subscription "d2592b50-426d-40fe-a3d2-5b4396c9ee0e"
+
+      - name: Check Azure Login
+        run: az account show
+
+      - name: Terraform Init
+        run: terraform init
+
+      - name: Terraform Validate
+        run: terraform validate
+
+      - name: Terraform Plan
+        run: terraform plan -out=tfplan
+
+      - name: Terraform Apply
+        run: terraform apply -auto-approve tfplan
