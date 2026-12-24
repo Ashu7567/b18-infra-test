@@ -1,34 +1,30 @@
 rgs = {
   rg1 = {
-    name     = "rg-preprod"
+    name     = "rg1"
     location = "East US"
-
   }
-
   rg2 = {
-    name     = "rg-azadi"
+    name     = "rg2"
+    location = "West US"
+  }
+  rg3 = {
+    name     = "rg3"
     location = "Central India"
   }
-
-  rg3 = {
-    name     = "rg-devopsinsiders"
-    location = "East US"
-
-  }
   rg4 = {
-    name     = "rg-preprod-spoke"
+    name     = "rg4"
     location = "East US"
-
   }
-
-}
-
-storage_accounts = {
-  sa1 = {
-    name                     = "stpreprod7567"
-    resource_group_name      = "rg-preprod"
-    location                 = "East US"
-    account_tier             = "Standard"
-    account_replication_type = "LRS"
+  rg5 = {
+    name     = "rg5"
+    location = "East US"
+  }
+  rg6 = {
+    name     = "rg6"
+    location = "East US"
+  }
+  rg7 = {
+    name     = "rg7"
+    location = "Central Inida"
   }
 }
